@@ -243,11 +243,6 @@
       }
 
       #music-panel[hidden],
-      #background-music[hidden],
-      #youtube-player[hidden] {
-        display: none;
-      }
-
       .music-panel {
         width: min(100%, 360px);
         margin: 0 auto;
@@ -275,38 +270,6 @@
         line-height: 1.5;
       }
 
-      .music-platform-help {
-        margin-top: 10px;
-      }
-
-      .music-label {
-        display: block;
-        margin-top: 12px;
-        color: #71394d;
-        font-size: 0.88rem;
-        font-weight: 700;
-      }
-
-      .music-file {
-        display: block;
-        width: 100%;
-        margin-top: 6px;
-        color: #614550;
-        font-size: 0.82rem;
-      }
-
-      .music-file:focus-visible,
-      .music-player:focus-visible {
-        outline: 3px solid #61263a;
-        outline-offset: 3px;
-      }
-
-      .music-player {
-        display: block;
-        width: 100%;
-        margin-top: 12px;
-      }
-
       .youtube-player {
         display: block;
         width: 100%;
@@ -322,71 +285,17 @@
         margin-top: 8px;
       }
 
-      .music-play-button {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: center;
-        justify-content: center;
-        margin-top: 12px;
-        padding: 10px 16px;
-        border: 0;
-        border-radius: 999px;
-        background: #a64b66;
-        color: #fff;
-        cursor: pointer;
-        font-size: 0.9rem;
-        font-weight: 700;
+      .music-fallback {
+        margin-top: 10px;
       }
 
-      .music-play-button:hover {
-        background: #87384f;
-      }
-
-      .music-play-button:focus-visible {
-        outline: 3px solid #61263a;
-        outline-offset: 3px;
-      }
-
-      .music-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 12px;
-      }
-
-      .youtube-block {
-        margin-top: 16px;
-        padding-top: 14px;
-        border-top: 1px solid #f0dce1;
-      }
-
-      .youtube-block h3 {
-        margin: 0 0 6px;
-        color: #71394d;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 1.05rem;
-        font-weight: 500;
-      }
-
-      .music-link {
-        display: inline-flex;
-        min-height: 40px;
-        align-items: center;
-        padding: 8px 11px;
-        border: 1px solid #e8c6ce;
-        border-radius: 999px;
+      .music-fallback a {
         color: #87384f;
-        font-size: 0.82rem;
         font-weight: 700;
-        text-decoration: none;
-      }
-
-      .music-link:hover {
-        background: #fff0f2;
         text-decoration: underline;
       }
 
-      .music-link:focus-visible {
+      .music-fallback a:focus-visible {
         outline: 3px solid #61263a;
         outline-offset: 3px;
       }
@@ -478,38 +387,17 @@
         </div>
         <p class="hint" id="hint">Tap the little seal to open your note</p>
         <section class="music-panel" id="music-panel" aria-labelledby="music-title" hidden>
-          <h2 id="music-title">A little soundtrack for MOON</h2>
-          <p class="music-help">Tap play for a gentle, original synthesized melody. Browsers require a tap before audio can start; nothing autoplays.</p>
-          <button class="music-play-button" id="melody-button" type="button" aria-pressed="false">Play original melody <span aria-hidden="true">♫</span></button>
-          <p class="music-help music-platform-help">Or choose a song already saved on your device, like “Ek Badal Awara.” It stays on your device; nothing is uploaded.</p>
-          <p class="music-help music-platform-help">Want BTS too? Find tracks on a licensed music service:</p>
-          <div class="music-links" aria-label="BTS music services">
-            <a class="music-link" href="https://music.youtube.com/search?q=BTS" target="_blank" rel="noopener noreferrer">BTS on YouTube Music</a>
-            <a class="music-link" href="https://open.spotify.com/search/BTS" target="_blank" rel="noopener noreferrer">BTS on Spotify</a>
-            <a class="music-link" href="https://www.youtube.com/@HYBELABELS/videos" target="_blank" rel="noopener noreferrer">Official videos by HYBE LABELS</a>
-          </div>
-          <div class="music-links" aria-label="Old-song search">
-            <a class="music-link" href="https://www.youtube.com/results?search_query=Ek+Badal+Awara+official" target="_blank" rel="noopener noreferrer">Search YouTube for “Ek Badal Awara”</a>
-          </div>
-          <div class="youtube-block" aria-labelledby="youtube-title">
-            <h3 id="youtube-title">BTS — “Dynamite” Official MV</h3>
-            <p class="music-help">Verified on HYBE LABELS. Tap to load the official player, then press Play in the video. Phone lock or switching apps may stop playback.</p>
-            <button class="music-play-button" id="load-youtube-button" type="button" aria-controls="youtube-player" aria-expanded="false">Load official YouTube player</button>
-            <iframe
-              class="youtube-player"
-              id="youtube-player"
-              title="BTS — Dynamite (Official MV), HYBE LABELS"
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              hidden></iframe>
-            <p class="music-help music-platform-help">No official “Ek Badal Awara” embed was verified, so use the YouTube search link above and choose a rights-holder upload.</p>
-          </div>
-          <label class="music-label" for="music-file">Choose an audio file</label>
-          <input class="music-file" id="music-file" type="file" accept="audio/*">
-          <audio class="music-player" id="background-music" controls loop preload="none" aria-label="Background music player" hidden></audio>
-          <p class="music-status" id="music-status" role="status" aria-live="polite">Pick a song, then tap play when you are ready.</p>
+          <h2 id="music-title">For MOON: BTS “Dynamite”</h2>
+          <p class="music-help">The seal tap requests playback of the official HYBE LABELS video. If your browser blocks autoplay, tap Play in the visible player or open it on YouTube. Locking the phone or switching apps may stop playback.</p>
+          <iframe
+            class="youtube-player"
+            id="youtube-player"
+            title="BTS — Dynamite (Official MV), HYBE LABELS"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="autoplay; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+          <p class="music-status" id="music-status" role="status" aria-live="polite">Tap the seal to open your note and start the video.</p>
+          <p class="music-help music-fallback">Fallback: <a href="https://www.youtube.com/watch?v=gdZLi9oWNZg" target="_blank" rel="noopener noreferrer">open the official video on YouTube</a>.</p>
         </section>
       </section>
     </main>
@@ -523,11 +411,7 @@
       const announcement = document.querySelector("#announcement");
       const hint = document.querySelector("#hint");
       const musicPanel = document.querySelector("#music-panel");
-      const musicFile = document.querySelector("#music-file");
-      const backgroundMusic = document.querySelector("#background-music");
       const musicStatus = document.querySelector("#music-status");
-      const melodyButton = document.querySelector("#melody-button");
-      const loadYouTubeButton = document.querySelector("#load-youtube-button");
       const youtubePlayer = document.querySelector("#youtube-player");
 
       const firstNote = "MOON, you're my favorite kind of magic. You make my heart feel like it's front row at a BTS concert, and my days brighter than roses and tulips.";
@@ -597,14 +481,7 @@
       let lineIndex = 0;
       let typingTimer;
       let isOpen = false;
-      let musicObjectUrl = "";
-      let musicAudioContext = null;
-      let melodyTimer = null;
-      let melodyNoteIndex = 0;
-      let isMelodyPlaying = false;
-      let isYouTubeLoaded = false;
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 783.99, 587.33];
 
       function typeMessage(text) {
         window.clearInterval(typingTimer);
@@ -649,6 +526,8 @@
         envelope.classList.add("is-open");
         hint.textContent = "A little note, just for you";
         musicPanel.hidden = false;
+        youtubePlayer.src = "https://www.youtube.com/embed/gdZLi9oWNZg?autoplay=1&playsinline=1&rel=0";
+        musicStatus.textContent = "The seal tap is requesting playback. If autoplay is blocked, use Play in the visible video or open it on YouTube.";
         releaseHearts(12);
         window.setTimeout(() => {
           typeMessage(firstNote);
@@ -664,115 +543,6 @@
         releaseHearts(5);
       });
 
-      function playNextMelodyNote() {
-        if (!musicAudioContext || !isMelodyPlaying) return;
-
-        const now = musicAudioContext.currentTime;
-        const oscillator = musicAudioContext.createOscillator();
-        const volume = musicAudioContext.createGain();
-        oscillator.type = "sine";
-        oscillator.frequency.setValueAtTime(melodyNotes[melodyNoteIndex], now);
-        volume.gain.setValueAtTime(0.0001, now);
-        volume.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
-        volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
-        oscillator.connect(volume);
-        volume.connect(musicAudioContext.destination);
-        oscillator.start(now);
-        oscillator.stop(now + 0.42);
-        melodyNoteIndex = (melodyNoteIndex + 1) % melodyNotes.length;
-      }
-
-      function stopMelody() {
-        isMelodyPlaying = false;
-        if (melodyTimer !== null) {
-          window.clearInterval(melodyTimer);
-          melodyTimer = null;
-        }
-        melodyButton.textContent = "Play original melody";
-        melodyButton.setAttribute("aria-pressed", "false");
-        if (musicAudioContext && musicAudioContext.state === "running") {
-          void musicAudioContext.suspend();
-        }
-      }
-
-      melodyButton.addEventListener("click", async () => {
-        if (isMelodyPlaying) {
-          stopMelody();
-          musicStatus.textContent = "Melody paused. Tap play whenever you want to hear it again.";
-          return;
-        }
-
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) {
-          musicStatus.textContent = "Synthesized audio is not supported in this browser. You can play a selected audio file below instead.";
-          return;
-        }
-
-        try {
-          musicAudioContext = musicAudioContext || new AudioContextClass();
-          await musicAudioContext.resume();
-          if (musicAudioContext.state !== "running") {
-            musicStatus.textContent = "Audio could not start. Tap play again or choose an audio file below.";
-            return;
-          }
-
-          backgroundMusic.pause();
-          isMelodyPlaying = true;
-          melodyButton.textContent = "Pause original melody";
-          melodyButton.setAttribute("aria-pressed", "true");
-          musicStatus.textContent = "Playing a gentle original melody. Tap pause to stop.";
-          playNextMelodyNote();
-          melodyTimer = window.setInterval(playNextMelodyNote, 460);
-        } catch (error) {
-          console.error("Could not start the synthesized melody.", error);
-          musicStatus.textContent = "Audio could not start. Your browser may have blocked playback; tap play again or choose an audio file below.";
-        }
-      });
-
-      loadYouTubeButton.addEventListener("click", () => {
-        if (isYouTubeLoaded) {
-          youtubePlayer.focus({ preventScroll: true });
-          musicStatus.textContent = "The official video is ready. Press Play in the YouTube player.";
-          return;
-        }
-
-        stopMelody();
-        backgroundMusic.pause();
-        youtubePlayer.src = "https://www.youtube.com/embed/gdZLi9oWNZg?playsinline=1&rel=0";
-        youtubePlayer.hidden = false;
-        isYouTubeLoaded = true;
-        loadYouTubeButton.setAttribute("aria-expanded", "true");
-        loadYouTubeButton.textContent = "Official player loaded — press Play in the video";
-        youtubePlayer.focus({ preventScroll: true });
-        musicStatus.textContent = "The official video is ready. Press Play in the YouTube player.";
-      });
-
-      musicFile.addEventListener("change", () => {
-        const [file] = musicFile.files;
-        if (!file) return;
-
-        stopMelody();
-        backgroundMusic.pause();
-        if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
-        musicObjectUrl = URL.createObjectURL(file);
-        backgroundMusic.src = musicObjectUrl;
-        backgroundMusic.hidden = false;
-        backgroundMusic.load();
-        musicStatus.textContent = `${file.name} is ready. Tap play to start the music.`;
-      });
-
-      backgroundMusic.addEventListener("error", () => {
-        musicStatus.textContent = "This audio file could not be played here. Try another common audio format.";
-      });
-
-      window.addEventListener("pagehide", () => {
-        stopMelody();
-        backgroundMusic.pause();
-        if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
-        if (musicAudioContext && musicAudioContext.state !== "closed") {
-          void musicAudioContext.close();
-        }
-      });
     </script>
   </body>
 </html>
