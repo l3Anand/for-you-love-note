@@ -121,6 +121,130 @@
         font-weight: 500;
       }
 
+      .visual-cue {
+        display: grid;
+        height: 42px;
+        place-items: center;
+        margin: -4px 0 7px;
+        font-size: 2rem;
+        line-height: 1;
+      }
+
+      .visual-cue[data-effect="steam"]::after {
+        position: absolute;
+        margin: -31px 0 0 34px;
+        color: #d78c89;
+        content: "♨";
+        font-size: 0.9rem;
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .visual-cue[data-effect="bounce"] {
+          animation: cue-bounce 720ms ease-in-out 2;
+        }
+
+        .visual-cue[data-effect="sway"] {
+          animation: cue-sway 1.2s ease-in-out 2;
+        }
+
+        .visual-cue[data-effect="ride"] {
+          animation: cue-ride 1.2s ease-out 1;
+        }
+
+        .visual-cue[data-effect="flip"] {
+          animation: cue-flip 720ms ease-in-out 1;
+        }
+
+        .visual-cue[data-effect="pixel"] {
+          animation: cue-pixel 800ms steps(4, end) 2;
+        }
+
+        .visual-cue[data-effect="paw"] {
+          animation: cue-paw 900ms ease-in-out 2;
+        }
+
+        .visual-cue[data-effect="twinkle"] {
+          animation: cue-twinkle 900ms ease-in-out 2;
+        }
+
+        .visual-cue[data-effect="heart"] {
+          animation: cue-heart 720ms ease-in-out 2;
+        }
+
+        .visual-cue[data-effect="steam"] {
+          animation: cue-bounce 720ms ease-in-out 2;
+        }
+
+        .visual-cue[data-effect="steam"]::after {
+          animation: cue-steam 900ms ease-out 2;
+        }
+
+        .visual-cue[data-effect="cozy"] {
+          animation: cue-cozy 1s ease-in-out 2;
+        }
+
+        .visual-cue[data-effect="celebrate"] {
+          animation: cue-celebrate 850ms ease-out 1;
+        }
+      }
+
+      @keyframes cue-bounce {
+        50% { transform: translateY(-7px) scale(1.08); }
+      }
+
+      @keyframes cue-sway {
+        25% { transform: rotate(-12deg); }
+        75% { transform: rotate(12deg); }
+      }
+
+      @keyframes cue-ride {
+        0% { transform: translateX(-58px) rotate(-8deg); opacity: 0.25; }
+        65% { transform: translateX(5px) rotate(4deg); opacity: 1; }
+        100% { transform: translateX(0) rotate(0); }
+      }
+
+      @keyframes cue-flip {
+        50% { transform: perspective(120px) rotateY(180deg) scale(1.12); }
+      }
+
+      @keyframes cue-pixel {
+        25% { transform: translate(3px, -2px); filter: drop-shadow(2px 0 #e87991); }
+        50% { transform: translate(-2px, 2px); filter: drop-shadow(-2px 0 #e1a95e); }
+        75% { transform: scale(1.14); }
+      }
+
+      @keyframes cue-paw {
+        35% { transform: rotate(-10deg) scale(1.12); }
+        70% { transform: rotate(8deg) scale(0.96); }
+      }
+
+      @keyframes cue-twinkle {
+        50% { transform: rotate(16deg) scale(1.22); filter: drop-shadow(0 0 5px #f4c86a); }
+      }
+
+      @keyframes cue-heart {
+        25% { transform: scale(1.2); }
+        50% { transform: scale(0.94); }
+        75% { transform: scale(1.14); }
+      }
+
+      @keyframes cue-steam {
+        0% { transform: translateY(3px); opacity: 0; }
+        40% { opacity: 0.9; }
+        100% { transform: translateY(-9px); opacity: 0; }
+      }
+
+      @keyframes cue-cozy {
+        50% { transform: translateY(-4px) rotate(4deg); }
+      }
+
+      @keyframes cue-celebrate {
+        0% { transform: scale(0.6) rotate(-15deg); }
+        60% { transform: scale(1.18) rotate(8deg); }
+        100% { transform: scale(1) rotate(0); }
+      }
+
       .message {
         min-height: 4.8em;
         margin: 0;
@@ -234,6 +358,14 @@
         opacity: 0;
       }
 
+      @media (prefers-reduced-motion: reduce) {
+        .visual-cue,
+        .visual-cue::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
       #music-panel[hidden] {
         display: none;
       }
@@ -328,10 +460,11 @@
           <div class="envelope" id="envelope">
             <article class="letter" aria-labelledby="letter-title">
               <h2 id="letter-title">Hey, you <span aria-hidden="true">♥</span></h2>
+              <span class="visual-cue" id="visual-cue" aria-hidden="true">💖</span>
               <p class="message" id="message" aria-hidden="true"></p>
               <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
               <button class="next-button" id="next-button" type="button" hidden>
-                Next MOON reason (1/60) <span aria-hidden="true">✨</span>
+                Next MOON reason (1/61) <span aria-hidden="true">✨</span>
               </button>
             </article>
             <div class="pocket" aria-hidden="true"></div>
@@ -360,6 +493,7 @@
       const envelope = document.querySelector("#envelope");
       const openButton = document.querySelector("#open-button");
       const nextButton = document.querySelector("#next-button");
+      const visualCue = document.querySelector("#visual-cue");
       const message = document.querySelector("#message");
       const announcement = document.querySelector("#announcement");
       const hint = document.querySelector("#hint");
@@ -367,68 +501,73 @@
       const musicStatus = document.querySelector("#music-status");
       const youtubePlayer = document.querySelector("#youtube-player");
 
-      const firstNote = "MOON, you're my favorite kind of magic. You make my heart feel like it's front row at a BTS concert, and my days brighter than roses and tulips.";
+      const firstNote = {
+        text: "MOON, you're my favorite kind of magic. You make my heart feel like it's front row at a BTS concert, and my days brighter than roses and tulips.",
+        icon: "💖",
+        effect: "heart"
+      };
       const sweetLines = [
-        `MOON, your gym dedication is so inspiring. I volunteer as your personal cheer squad (and post-workout snack assistant).`,
-        `Date-night plan: pani puri, extra potatoes, and you. I already know my favorite part is sitting across from you.`,
-        `Roses are lovely, tulips are too, but neither can outshine MOON.`,
-        `BTS on the playlist, pani puri in hand, MOON by my side: a genuinely perfect day.`,
-        `If hugs were stars, I'd send you a whole galaxy. Consider this your tiny preview.`,
-        `You make my heart do a happy dance with absolutely no choreography required.`,
-        `Strong at the gym, sweet as a rose, and somehow still the cutest person I know.`,
-        `A bouquet of tulips is lovely, but getting to tell you I love you is even better.`,
-        `If being adorable were a job, you'd be employee of the month. Every month.`,
-        `Just in case you forgot today, MOON: you are loved, appreciated, and extremely kissable.`,
-        `I'd share my last slice of paneer pizza and my bowl of ramen with you—and you know how serious I am about food.`,
-        `Even when we're out exploring the best street food and cafes in Bhopal, you're still the sweetest thing on the menu.`,
-        `You're more comforting than a late-night Zomato order after a long day.`,
-        `If you were a snack, you'd definitely be cheesy toast—warm, irresistible, and impossible to get enough of.`,
-        `Are you my TVS Ronin? Because you make my heart rev up every time we go out for a ride.`,
-        `Forget scenic roads and road trips through Madhya Pradesh—the best view I've ever seen is sitting right behind me on the bike.`,
-        `Even on a 40-degree afternoon ride, you're the only person who can still make me melt.`,
-        `Whenever we're out market-hopping, I don't even look at the stores—I'm just busy admiring the best catch in the room.`,
-        `I'd let you hit me with a Draw Four in UNO every single round just to see that smile.`,
-        `You're way cuter than a fluffy cat in a little outfit—and that's saying a lot.`,
-        `Even if I had a brand-new RTX 5060 setup, you'd still have the best graphics I've ever laid eyes on.`,
-        `You're my favorite co-op partner—better than any high score on 007 First Light or an arcade racing game.`,
-        `Forget pipe cleaner bouquets—my love for you is the one thing that's never going to fade.`,
-        `You're the sweetest Aloo (Aaru) in the world, and I'm totally mashed on you.`,
-        `I'd gladly trade a 6-day work week just to spend a single Sunday hanging out with you.`,
-        `You're the only "bug" in my code that I never want to fix.`,
-        `If loving you was a game, I'd gladly stay up until 3 AM grinding for every single achievement.`,
-        `You're hotter than a fresh plate of chilli paneer straight out of the pan.`,
-        `Even if we got lost on a road trip between Bhopal and Indore, I wouldn't care as long as you're my co-pilot.`,
-        `You have a higher refresh rate on my heart than any gaming monitor ever could.`,
-        `I don't need a Zomato Gold membership when I already hit the jackpot with you.`,
-        `You're the only reason I'd ever pause a multiplayer match without complaining.`,
-        `Forget a traditional North Indian thali—you're the only full-course meal my heart ever craves.`,
-        `Even a fluffy sleeping cat doesn't look as peaceful and adorable as you do.`,
-        `If you were a UNO card, you'd definitely be a Wild Card, because you completely took over my whole world.`,
-        `No GPU upgrade could ever render anything as stunning as your smile.`,
-        `I'd ride through any traffic in the city just to spend five minutes with you.`,
-        `You're sweeter than any street-side chaat or dessert we've ever shared.`,
-        `My heart skips more frames when I see you than a potato PC running a heavy game.`,
-        `You're the main character in my story, and honestly, the graphics are 10/10.`,
-        `I'd choose a simple momo date with you over a five-star dinner anywhere else.`,
-        `Every time you laugh, it feels like winning a final boss battle on the first try.`,
-        `You're my favorite notification—way better than any Steam sale alert.`,
-        `Even if I searched every market in town, I'd never find anything as precious as you.`,
-        `You're the secret ingredient that makes every single day taste better.`,
-        `If kisses were bike rides, I'd take you on a cross-country tour.`,
-        `You're cooler than the breeze on a late-night motorcycle ride.`,
-        `I don't need a cheat code to know that we're the ultimate endgame.`,
-        `You make my heart race faster than an arcade motor game on the final lap.`,
-        `Just like a good bowl of biryani, you're layered, warm, and the absolute best part of my day.`,
-        `Even if my code crashes a hundred times, seeing your face instantly reboots my mood.`,
-        `You're the only person I'd happily share my fries and burgers with—no questions asked.`,
-        `Forget ancient palaces and monuments—you're the true masterpiece I love admiring.`,
-        `You're proof that the best things in life aren't things—they're late-night talks and shared snacks with you.`,
-        `If beauty were RAM, you'd easily exceed 16GB and break the whole system.`,
-        `You're the only detour I'm always happy to take.`,
-        `Even when we're just sitting around doing nothing, you're still my favorite place to be.`,
-        `You're sweeter than a birthday cake with extra frosting and balloons.`,
-        `No matter how many times we play, I'll always let you win—both in cards and in my heart.`,
-        `You're the ultimate upgrade to my life, and I never want to roll back to an older version.`
+        { text: `MOON, your gym dedication is so inspiring. I volunteer as your personal cheer squad (and post-workout snack assistant).`, icon: "🏋️", effect: "bounce" },
+        { text: `Date-night plan: pani puri, extra potatoes, and you. I already know my favorite part is sitting across from you.`, icon: "🥣", effect: "steam" },
+        { text: `Roses are lovely, tulips are too, but neither can outshine MOON.`, icon: "🌷", effect: "sway" },
+        { text: `BTS on the playlist, pani puri in hand, MOON by my side: a genuinely perfect day.`, icon: "🎵", effect: "twinkle" },
+        { text: `If hugs were stars, I'd send you a whole galaxy. Consider this your tiny preview.`, icon: "🌟", effect: "twinkle" },
+        { text: `You make my heart do a happy dance with absolutely no choreography required.`, icon: "💃", effect: "celebrate" },
+        { text: `Strong at the gym, sweet as a rose, and somehow still the cutest person I know.`, icon: "🌹", effect: "sway" },
+        { text: `A bouquet of tulips is lovely, but getting to tell you I love you is even better.`, icon: "💐", effect: "sway" },
+        { text: `If being adorable were a job, you'd be employee of the month. Every month.`, icon: "🏆", effect: "celebrate" },
+        { text: `Just in case you forgot today, MOON: you are loved, appreciated, and extremely kissable.`, icon: "💌", effect: "heart" },
+        { text: `I'd share my last slice of paneer pizza and my bowl of ramen with you—and you know how serious I am about food.`, icon: "🍕", effect: "steam" },
+        { text: `Even when we're out exploring the best street food and cafes in Bhopal, you're still the sweetest thing on the menu.`, icon: "🍽️", effect: "bounce" },
+        { text: `You're more comforting than a late-night Zomato order after a long day.`, icon: "🛵", effect: "ride" },
+        { text: `If you were a snack, you'd definitely be cheesy toast—warm, irresistible, and impossible to get enough of.`, icon: "🍞", effect: "steam" },
+        { text: `Are you my TVS Ronin? Because you make my heart rev up every time we go out for a ride.`, icon: "🏍️", effect: "ride" },
+        { text: `Forget scenic roads and road trips through Madhya Pradesh—the best view I've ever seen is sitting right behind me on the bike.`, icon: "🏍️", effect: "ride" },
+        { text: `Even on a 40-degree afternoon ride, you're the only person who can still make me melt.`, icon: "🌞", effect: "sway" },
+        { text: `Whenever we're out market-hopping, I don't even look at the stores—I'm just busy admiring the best catch in the room.`, icon: "🛍️", effect: "bounce" },
+        { text: `I'd let you hit me with a Draw Four in UNO every single round just to see that smile.`, icon: "🃏", effect: "flip" },
+        { text: `You're way cuter than a fluffy cat in a little outfit—and that's saying a lot.`, icon: "🐱", effect: "paw" },
+        { text: `Even if I had a brand-new RTX 5060 setup, you'd still have the best graphics I've ever laid eyes on.`, icon: "🖥️", effect: "pixel" },
+        { text: `You're my favorite co-op partner—better than any high score on 007 First Light or an arcade racing game.`, icon: "🎮", effect: "pixel" },
+        { text: `Forget pipe cleaner bouquets—my love for you is the one thing that's never going to fade.`, icon: "💐", effect: "sway" },
+        { text: `You're the sweetest Aloo (Aaru) in the world, and I'm totally mashed on you.`, icon: "🥔", effect: "bounce" },
+        { text: `I'd gladly trade a 6-day work week just to spend a single Sunday hanging out with you.`, icon: "☀️", effect: "cozy" },
+        { text: `You're the only "bug" in my code that I never want to fix.`, icon: "🐞", effect: "pixel" },
+        { text: `If loving you was a game, I'd gladly stay up until 3 AM grinding for every single achievement.`, icon: "🏅", effect: "celebrate" },
+        { text: `You're hotter than a fresh plate of chilli paneer straight out of the pan.`, icon: "🍲", effect: "steam" },
+        { text: `Even if we got lost on a road trip between Bhopal and Indore, I wouldn't care as long as you're my co-pilot.`, icon: "🛣️", effect: "ride" },
+        { text: `You have a higher refresh rate on my heart than any gaming monitor ever could.`, icon: "🖥️", effect: "pixel" },
+        { text: `I don't need a Zomato Gold membership when I already hit the jackpot with you.`, icon: "🥇", effect: "celebrate" },
+        { text: `You're the only reason I'd ever pause a multiplayer match without complaining.`, icon: "⏸️", effect: "pixel" },
+        { text: `Forget a traditional North Indian thali—you're the only full-course meal my heart ever craves.`, icon: "🍛", effect: "steam" },
+        { text: `Even a fluffy sleeping cat doesn't look as peaceful and adorable as you do.`, icon: "🐾", effect: "paw" },
+        { text: `If you were a UNO card, you'd definitely be a Wild Card, because you completely took over my whole world.`, icon: "🌈", effect: "flip" },
+        { text: `No GPU upgrade could ever render anything as stunning as your smile.`, icon: "✨", effect: "pixel" },
+        { text: `I'd ride through any traffic in the city just to spend five minutes with you.`, icon: "🏍️", effect: "ride" },
+        { text: `You're sweeter than any street-side chaat or dessert we've ever shared.`, icon: "🍬", effect: "bounce" },
+        { text: `My heart skips more frames when I see you than a potato PC running a heavy game.`, icon: "💻", effect: "pixel" },
+        { text: `You're the main character in my story, and honestly, the graphics are 10/10.`, icon: "🎬", effect: "celebrate" },
+        { text: `I'd choose a simple momo date with you over a five-star dinner anywhere else.`, icon: "🥟", effect: "steam" },
+        { text: `Every time you laugh, it feels like winning a final boss battle on the first try.`, icon: "👾", effect: "celebrate" },
+        { text: `You're my favorite notification—way better than any Steam sale alert.`, icon: "🔔", effect: "bounce" },
+        { text: `Even if I searched every market in town, I'd never find anything as precious as you.`, icon: "💎", effect: "twinkle" },
+        { text: `You're the secret ingredient that makes every single day taste better.`, icon: "🧂", effect: "steam" },
+        { text: `If kisses were bike rides, I'd take you on a cross-country tour.`, icon: "🏍️", effect: "ride" },
+        { text: `You're cooler than the breeze on a late-night motorcycle ride.`, icon: "🌬️", effect: "sway" },
+        { text: `I don't need a cheat code to know that we're the ultimate endgame.`, icon: "🎮", effect: "pixel" },
+        { text: `You make my heart race faster than an arcade motor game on the final lap.`, icon: "🏁", effect: "ride" },
+        { text: `Just like a good bowl of biryani, you're layered, warm, and the absolute best part of my day.`, icon: "🍛", effect: "steam" },
+        { text: `Even if my code crashes a hundred times, seeing your face instantly reboots my mood.`, icon: "💻", effect: "pixel" },
+        { text: `You're the only person I'd happily share my fries and burgers with—no questions asked.`, icon: "🍟", effect: "bounce" },
+        { text: `Forget ancient palaces and monuments—you're the true masterpiece I love admiring.`, icon: "🏛️", effect: "twinkle" },
+        { text: `You're proof that the best things in life aren't things—they're late-night talks and shared snacks with you.`, icon: "🌙", effect: "cozy" },
+        { text: `If beauty were RAM, you'd easily exceed 16GB and break the whole system.`, icon: "💾", effect: "pixel" },
+        { text: `You're the only detour I'm always happy to take.`, icon: "🧭", effect: "ride" },
+        { text: `Even when we're just sitting around doing nothing, you're still my favorite place to be.`, icon: "🛋️", effect: "cozy" },
+        { text: `You're sweeter than a birthday cake with extra frosting and balloons.`, icon: "🎂", effect: "celebrate" },
+        { text: `No matter how many times we play, I'll always let you win—both in cards and in my heart.`, icon: "🃏", effect: "flip" },
+        { text: `You're the ultimate upgrade to my life, and I never want to roll back to an older version.`, icon: "⬆️", effect: "celebrate" },
+        { text: "waqt ka pata nahi chala apno ke saath mai apno ka pata chal jata hai waqt ke saath mai", icon: "🕰️", effect: "cozy" }
       ];
 
       let lineIndex = 0;
@@ -436,9 +575,14 @@
       let isOpen = false;
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      function typeMessage(text) {
+      function typeMessage(note) {
+        const { text, icon, effect } = note;
         window.clearInterval(typingTimer);
         message.textContent = "";
+        visualCue.textContent = icon;
+        visualCue.dataset.effect = "";
+        void visualCue.offsetWidth;
+        visualCue.dataset.effect = effect;
         let index = 0;
 
         if (reduceMotion.matches) {
