@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff5f2">
+    <meta name="description" content="A little love note, made just for you.">
+    <title>A little note for you</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: #522b39;
+        background: #fff5f2;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 280px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 12% 15%, rgb(255 218 222 / 65%), transparent 38%),
+          radial-gradient(ellipse at 88% 82%, rgb(255 228 197 / 60%), transparent 34%),
+          #fff5f2;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .page {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100svh;
+        place-items: center;
+        padding: 28px 18px 34px;
+      }
+
+      .scene {
+        width: min(100%, 560px);
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 9px;
+        color: #b36178;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: #71394d;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 8vw, 3.25rem);
+        font-weight: 500;
+        letter-spacing: -0.045em;
+      }
+
+      .subtitle {
+        max-width: 32ch;
+        margin: 12px auto 0;
+        color: #8d6873;
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+
+      .envelope-stage {
+        position: relative;
+        width: min(100%, 400px);
+        height: 390px;
+        margin: 18px auto 0;
+        padding-top: 145px;
+        perspective: 1000px;
+      }
+
+      .envelope {
+        position: absolute;
+        right: 0;
+        bottom: 18px;
+        left: 0;
+        width: min(100%, 360px);
+        height: 222px;
+        margin-inline: auto;
+        border-radius: 0 0 15px 15px;
+        background: linear-gradient(145deg, #f8a5ae, #e87991);
+        box-shadow: 0 22px 48px rgb(130 56 77 / 17%);
+        isolation: isolate;
+      }
+
+      .letter {
+        position: absolute;
+        z-index: 1;
+        bottom: 10px;
+        left: 50%;
+        display: flex;
+        width: calc(100% - 34px);
+        min-height: 200px;
+        flex-direction: column;
+        justify-content: center;
+        padding: 25px 22px 20px;
+        transform: translateX(-50%);
+        border: 1px solid rgb(164 113 104 / 12%);
+        border-radius: 12px;
+        background: #fffdfa;
+        box-shadow: 0 8px 24px rgb(96 46 62 / 12%);
+        transition:
+          transform 750ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          min-height 500ms ease;
+      }
+
+      .letter h2 {
+        margin: 0 0 12px;
+        color: #a64b66;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.55rem;
+        font-weight: 500;
+      }
+
+      .message {
+        min-height: 4.8em;
+        margin: 0;
+        color: #614550;
+        font-size: clamp(0.97rem, 4vw, 1.08rem);
+        line-height: 1.65;
+      }
+
+      .next-button {
+        align-self: center;
+        margin-top: 14px;
+        padding: 10px 17px;
+        border: 0;
+        border-radius: 999px;
+        background: #a64b66;
+        color: white;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 700;
+        transition: background-color 160ms ease, transform 160ms ease;
+      }
+
+      .next-button:hover {
+        transform: translateY(-2px);
+        background: #87384f;
+      }
+
+      .next-button:focus-visible,
+      .seal:focus-visible {
+        outline: 3px solid #61263a;
+        outline-offset: 4px;
+      }
+
+      .pocket {
+        position: absolute;
+        z-index: 3;
+        inset: 0;
+        border-radius: 0 0 15px 15px;
+        background: linear-gradient(155deg, #f9b5b8 0%, #ef8fa0 100%);
+        clip-path: polygon(0 0, 50% 59%, 100% 0, 100% 100%, 0 100%);
+        pointer-events: none;
+      }
+
+      .flap {
+        position: absolute;
+        z-index: 4;
+        inset: 0 0 auto;
+        height: 64%;
+        transform: rotateX(0);
+        transform-origin: top;
+        border-radius: 0 0 4px 4px;
+        background: linear-gradient(155deg, #f8a5ae, #e7788f);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        backface-visibility: hidden;
+        transition: transform 650ms ease, z-index 0s 325ms;
+      }
+
+      .seal {
+        position: absolute;
+        z-index: 5;
+        top: 43%;
+        left: 50%;
+        display: grid;
+        width: 56px;
+        height: 56px;
+        place-items: center;
+        transform: translate(-50%, -50%);
+        border: 3px solid #ffdfe0;
+        border-radius: 50%;
+        background: #a9405b;
+        box-shadow: 0 5px 13px rgb(90 34 52 / 24%);
+        color: white;
+        cursor: pointer;
+        font-size: 1.55rem;
+        transition: opacity 250ms ease, transform 200ms ease;
+      }
+
+      .seal:hover {
+        transform: translate(-50%, -50%) scale(1.08);
+      }
+
+      .hint {
+        margin: 2px 0 0;
+        color: #9c566b;
+        font-size: 0.92rem;
+        font-weight: 700;
+        transition: opacity 200ms ease;
+      }
+
+      .envelope.is-open .flap {
+        z-index: 1;
+        transform: rotateX(180deg);
+      }
+
+      .envelope.is-open .letter {
+        z-index: 4;
+        min-height: 224px;
+        transform: translate(-50%, -145px);
+      }
+
+      .envelope.is-open .seal {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .envelope.is-open .pocket {
+        z-index: 3;
+      }
+
+      .envelope.is-open .hint {
+        opacity: 0;
+      }
+
+      .floating-heart {
+        position: fixed;
+        z-index: 10;
+        bottom: -30px;
+        left: var(--left);
+        color: #cf637e;
+        font-size: var(--size);
+        pointer-events: none;
+        animation: float-up var(--duration) ease-out forwards;
+      }
+
+      @keyframes float-up {
+        to {
+          transform: translateY(-110vh) rotate(18deg);
+          opacity: 0;
+        }
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      @media (max-width: 420px) {
+        .page {
+          padding-inline: 14px;
+        }
+
+        .envelope-stage {
+          height: 370px;
+          margin-top: 10px;
+          padding-top: 130px;
+        }
+
+        .envelope {
+          bottom: 12px;
+          height: 205px;
+        }
+
+        .envelope.is-open .letter {
+          transform: translate(-50%, -132px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="scene" aria-labelledby="page-title">
+        <p class="eyebrow">A tiny reminder</p>
+        <h1 id="page-title">For my favorite human</h1>
+        <p class="subtitle">A little sweetness, delivered with a very serious amount of cheese.</p>
+
+        <div class="envelope-stage">
+          <div class="envelope" id="envelope">
+            <article class="letter" aria-labelledby="letter-title">
+              <h2 id="letter-title">Hey, you <span aria-hidden="true">♥</span></h2>
+              <p class="message" id="message" aria-hidden="true"></p>
+              <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+              <button class="next-button" id="next-button" type="button" hidden>
+                One more cheesy reason <span aria-hidden="true">✨</span>
+              </button>
+            </article>
+            <div class="pocket" aria-hidden="true"></div>
+            <div class="flap" aria-hidden="true"></div>
+            <button class="seal" id="open-button" type="button" aria-label="Open your love note">
+              <span aria-hidden="true">💌</span>
+            </button>
+          </div>
+        </div>
+        <p class="hint" id="hint">Tap the little seal to open your note</p>
+      </section>
+    </main>
+    <div id="hearts" aria-hidden="true"></div>
+
+    <script>
+      const envelope = document.querySelector("#envelope");
+      const openButton = document.querySelector("#open-button");
+      const nextButton = document.querySelector("#next-button");
+      const message = document.querySelector("#message");
+      const announcement = document.querySelector("#announcement");
+      const hint = document.querySelector("#hint");
+
+      const firstNote = "If you were a vegetable, you'd be a cute-cumber. Luckily, you're already my favorite kind of wonderful.";
+      const sweetLines = [
+        "You make ordinary moments feel like my favorite scenes in a movie.",
+        "If hugs were stars, I'd send you a whole galaxy. Consider this your tiny preview.",
+        "You're the human version of finding an extra fry at the bottom of the bag.",
+        "I like you more than a sleepy Sunday morning—and that is saying a lot.",
+        "Roses are red, violets are blue, I have questionable jokes, but a very good taste in you.",
+        "If being adorable were a job, you'd be employee of the month. Every month.",
+        "You make my heart do that little happy dance. It has no rhythm, but plenty of enthusiasm.",
+        "I love you more than my phone loves showing me low-battery warnings. And that's a lot.",
+        "You + me + snacks = a plan I will always enthusiastically support.",
+        "Just in case you forgot today: you are loved, appreciated, and extremely kissable."
+      ];
+
+      let lineIndex = 0;
+      let typingTimer;
+      let isOpen = false;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      function typeMessage(text) {
+        window.clearInterval(typingTimer);
+        message.textContent = "";
+        let index = 0;
+
+        if (reduceMotion.matches) {
+          message.textContent = text;
+          announcement.textContent = text;
+          return;
+        }
+
+        typingTimer = window.setInterval(() => {
+          message.textContent += text[index];
+          index += 1;
+          if (index >= text.length) {
+            window.clearInterval(typingTimer);
+            announcement.textContent = text;
+          }
+        }, 28);
+      }
+
+      function releaseHearts(count) {
+        const symbols = ["♥", "♡", "✦", "💕"];
+        for (let index = 0; index < count; index += 1) {
+          window.setTimeout(() => {
+            const heart = document.createElement("span");
+            heart.className = "floating-heart";
+            heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.setProperty("--left", `${Math.random() * 100}vw`);
+            heart.style.setProperty("--size", `${14 + Math.random() * 18}px`);
+            heart.style.setProperty("--duration", `${2.5 + Math.random() * 1.5}s`);
+            document.querySelector("#hearts").append(heart);
+            heart.addEventListener("animationend", () => heart.remove(), { once: true });
+          }, index * 100);
+        }
+      }
+
+      openButton.addEventListener("click", () => {
+        if (isOpen) return;
+        isOpen = true;
+        envelope.classList.add("is-open");
+        hint.textContent = "A little note, just for you";
+        releaseHearts(12);
+        window.setTimeout(() => {
+          typeMessage(firstNote);
+          nextButton.hidden = false;
+          nextButton.focus({ preventScroll: true });
+        }, reduceMotion.matches ? 0 : 500);
+      });
+
+      nextButton.addEventListener("click", () => {
+        typeMessage(sweetLines[lineIndex]);
+        lineIndex = (lineIndex + 1) % sweetLines.length;
+        releaseHearts(5);
+      });
+    </script>
+  </body>
+</html>
