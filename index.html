@@ -274,6 +274,10 @@
         line-height: 1.5;
       }
 
+      .music-platform-help {
+        margin-top: 10px;
+      }
+
       .music-label {
         display: block;
         margin-top: 12px;
@@ -305,6 +309,36 @@
       .music-status {
         min-height: 1.5em;
         margin-top: 8px;
+      }
+
+      .music-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .music-link {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        padding: 8px 11px;
+        border: 1px solid #e8c6ce;
+        border-radius: 999px;
+        color: #87384f;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .music-link:hover {
+        background: #fff0f2;
+        text-decoration: underline;
+      }
+
+      .music-link:focus-visible {
+        outline: 3px solid #61263a;
+        outline-offset: 3px;
       }
 
       .floating-heart {
@@ -396,6 +430,11 @@
         <section class="music-panel" id="music-panel" aria-labelledby="music-title" hidden>
           <h2 id="music-title">Add MOON's old-is-gold soundtrack</h2>
           <p class="music-help">Choose a song saved on your device, like “Ek Badal Awara.” It stays here and loops only after you press play; nothing is uploaded.</p>
+          <p class="music-help music-platform-help">Want BTS too? Find tracks on a licensed music service:</p>
+          <div class="music-links" aria-label="BTS music services">
+            <a class="music-link" href="https://music.youtube.com/search?q=BTS" target="_blank" rel="noopener noreferrer">BTS on YouTube Music</a>
+            <a class="music-link" href="https://open.spotify.com/search/BTS" target="_blank" rel="noopener noreferrer">BTS on Spotify</a>
+          </div>
           <label class="music-label" for="music-file">Choose an audio file</label>
           <input class="music-file" id="music-file" type="file" accept="audio/*">
           <audio class="music-player" id="background-music" controls loop preload="none" aria-label="Background music player" hidden></audio>
