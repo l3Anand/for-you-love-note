@@ -243,7 +243,8 @@
       }
 
       #music-panel[hidden],
-      #background-music[hidden] {
+      #background-music[hidden],
+      #youtube-player[hidden] {
         display: none;
       }
 
@@ -306,6 +307,16 @@
         margin-top: 12px;
       }
 
+      .youtube-player {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        margin-top: 12px;
+        border: 0;
+        border-radius: 12px;
+        background: #21131a;
+      }
+
       .music-status {
         min-height: 1.5em;
         margin-top: 8px;
@@ -341,6 +352,20 @@
         flex-wrap: wrap;
         gap: 8px;
         margin-top: 12px;
+      }
+
+      .youtube-block {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid #f0dce1;
+      }
+
+      .youtube-block h3 {
+        margin: 0 0 6px;
+        color: #71394d;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.05rem;
+        font-weight: 500;
       }
 
       .music-link {
@@ -461,6 +486,25 @@
           <div class="music-links" aria-label="BTS music services">
             <a class="music-link" href="https://music.youtube.com/search?q=BTS" target="_blank" rel="noopener noreferrer">BTS on YouTube Music</a>
             <a class="music-link" href="https://open.spotify.com/search/BTS" target="_blank" rel="noopener noreferrer">BTS on Spotify</a>
+            <a class="music-link" href="https://www.youtube.com/@HYBELABELS/videos" target="_blank" rel="noopener noreferrer">Official videos by HYBE LABELS</a>
+          </div>
+          <div class="music-links" aria-label="Old-song search">
+            <a class="music-link" href="https://www.youtube.com/results?search_query=Ek+Badal+Awara+official" target="_blank" rel="noopener noreferrer">Search YouTube for “Ek Badal Awara”</a>
+          </div>
+          <div class="youtube-block" aria-labelledby="youtube-title">
+            <h3 id="youtube-title">BTS — “Dynamite” Official MV</h3>
+            <p class="music-help">Verified on HYBE LABELS. Tap to load the official player, then press Play in the video. Phone lock or switching apps may stop playback.</p>
+            <button class="music-play-button" id="load-youtube-button" type="button" aria-controls="youtube-player" aria-expanded="false">Load official YouTube player</button>
+            <iframe
+              class="youtube-player"
+              id="youtube-player"
+              title="BTS — Dynamite (Official MV), HYBE LABELS"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              hidden></iframe>
+            <p class="music-help music-platform-help">No official “Ek Badal Awara” embed was verified, so use the YouTube search link above and choose a rights-holder upload.</p>
           </div>
           <label class="music-label" for="music-file">Choose an audio file</label>
           <input class="music-file" id="music-file" type="file" accept="audio/*">
@@ -483,6 +527,8 @@
       const backgroundMusic = document.querySelector("#background-music");
       const musicStatus = document.querySelector("#music-status");
       const melodyButton = document.querySelector("#melody-button");
+      const loadYouTubeButton = document.querySelector("#load-youtube-button");
+      const youtubePlayer = document.querySelector("#youtube-player");
 
       const firstNote = "MOON, you're my favorite kind of magic. You make my heart feel like it's front row at a BTS concert, and my days brighter than roses and tulips.";
       const sweetLines = [
@@ -506,6 +552,7 @@
       let melodyTimer = null;
       let melodyNoteIndex = 0;
       let isMelodyPlaying = false;
+      let isYouTubeLoaded = false;
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 783.99, 587.33];
 
@@ -629,6 +676,24 @@
           console.error("Could not start the synthesized melody.", error);
           musicStatus.textContent = "Audio could not start. Your browser may have blocked playback; tap play again or choose an audio file below.";
         }
+      });
+
+      loadYouTubeButton.addEventListener("click", () => {
+        if (isYouTubeLoaded) {
+          youtubePlayer.focus({ preventScroll: true });
+          musicStatus.textContent = "The official video is ready. Press Play in the YouTube player.";
+          return;
+        }
+
+        stopMelody();
+        backgroundMusic.pause();
+        youtubePlayer.src = "https://www.youtube.com/embed/gdZLi9oWNZg?playsinline=1&rel=0";
+        youtubePlayer.hidden = false;
+        isYouTubeLoaded = true;
+        loadYouTubeButton.setAttribute("aria-expanded", "true");
+        loadYouTubeButton.textContent = "Official player loaded — press Play in the video";
+        youtubePlayer.focus({ preventScroll: true });
+        musicStatus.textContent = "The official video is ready. Press Play in the YouTube player.";
       });
 
       musicFile.addEventListener("change", () => {
