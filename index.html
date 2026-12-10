@@ -69,14 +69,6 @@
         letter-spacing: -0.045em;
       }
 
-      .subtitle {
-        max-width: 32ch;
-        margin: 12px auto 0;
-        color: #8d6873;
-        font-size: 1rem;
-        line-height: 1.65;
-      }
-
       .envelope-stage {
         position: relative;
         width: min(100%, 400px);
@@ -242,7 +234,10 @@
         opacity: 0;
       }
 
-      #music-panel[hidden],
+      #music-panel[hidden] {
+        display: none;
+      }
+
       .music-panel {
         width: min(100%, 360px);
         margin: 0 auto;
@@ -254,50 +249,13 @@
         text-align: left;
       }
 
-      .music-panel h2 {
-        margin: 0 0 5px;
-        color: #71394d;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 1.15rem;
-        font-weight: 500;
-      }
-
-      .music-help,
-      .music-status {
-        margin: 0;
-        color: #80616b;
-        font-size: 0.85rem;
-        line-height: 1.5;
-      }
-
       .youtube-player {
         display: block;
         width: 100%;
         aspect-ratio: 16 / 9;
-        margin-top: 12px;
         border: 0;
         border-radius: 12px;
         background: #21131a;
-      }
-
-      .music-status {
-        min-height: 1.5em;
-        margin-top: 8px;
-      }
-
-      .music-fallback {
-        margin-top: 10px;
-      }
-
-      .music-fallback a {
-        color: #87384f;
-        font-weight: 700;
-        text-decoration: underline;
-      }
-
-      .music-fallback a:focus-visible {
-        outline: 3px solid #61263a;
-        outline-offset: 3px;
       }
 
       .floating-heart {
@@ -366,8 +324,6 @@
       <section class="scene" aria-labelledby="page-title">
         <p class="eyebrow">A tiny reminder</p>
         <h1 id="page-title">For MOON, with love</h1>
-        <p class="subtitle">60 little reasons for MOON—from Bhopal and Indore adventures to snacks, rides, games, and cats.</p>
-
         <div class="envelope-stage">
           <div class="envelope" id="envelope">
             <article class="letter" aria-labelledby="letter-title">
@@ -380,15 +336,13 @@
             </article>
             <div class="pocket" aria-hidden="true"></div>
             <div class="flap" aria-hidden="true"></div>
-            <button class="seal" id="open-button" type="button" aria-label="Open your love note and start the video">
+            <button class="seal" id="open-button" type="button" aria-label="Open your love note">
               <span aria-hidden="true">💌</span>
             </button>
           </div>
         </div>
-        <p class="hint" id="hint">Tap the little seal to open your note and start the video</p>
-        <section class="music-panel" id="music-panel" aria-labelledby="music-title" hidden>
-          <h2 id="music-title">For MOON: BTS “Dynamite”</h2>
-          <p class="music-help">The seal tap requests playback of the official HYBE LABELS video. If your browser blocks autoplay, tap Play in the visible player or open it on YouTube. Locking your phone or switching apps may stop playback.</p>
+        <p class="hint" id="hint">Tap the little seal to open your note</p>
+        <section class="music-panel" id="music-panel" aria-label="BTS video player" hidden>
           <iframe
             class="youtube-player"
             id="youtube-player"
@@ -396,8 +350,7 @@
             referrerpolicy="strict-origin-when-cross-origin"
             allow="autoplay; encrypted-media; picture-in-picture; web-share"
             allowfullscreen></iframe>
-          <p class="music-status" id="music-status" role="status" aria-live="polite">Tap the seal to open your note and start the video.</p>
-          <p class="music-help music-fallback">Fallback: <a href="https://www.youtube.com/watch?v=gdZLi9oWNZg" target="_blank" rel="noopener noreferrer">open the official video on YouTube</a>.</p>
+          <p class="sr-only" id="music-status" role="status" aria-live="polite"></p>
         </section>
       </section>
     </main>
@@ -527,7 +480,7 @@
         hint.textContent = "A little note, just for you";
         musicPanel.hidden = false;
         youtubePlayer.src = "https://www.youtube.com/embed/gdZLi9oWNZg?autoplay=1&playsinline=1&rel=0";
-        musicStatus.textContent = "The seal tap is requesting playback. If autoplay is blocked, use Play in the visible video or open it on YouTube.";
+        musicStatus.textContent = "YouTube playback requested. If autoplay is blocked, use the video player's controls.";
         releaseHearts(12);
         window.setTimeout(() => {
           typeMessage(firstNote);
