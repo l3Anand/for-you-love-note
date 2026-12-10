@@ -242,6 +242,71 @@
         opacity: 0;
       }
 
+      #music-panel[hidden],
+      #background-music[hidden] {
+        display: none;
+      }
+
+      .music-panel {
+        width: min(100%, 360px);
+        margin: 0 auto;
+        padding: 16px 18px;
+        border: 1px solid rgb(164 113 104 / 16%);
+        border-radius: 16px;
+        background: rgb(255 253 250 / 90%);
+        box-shadow: 0 10px 28px rgb(96 46 62 / 8%);
+        text-align: left;
+      }
+
+      .music-panel h2 {
+        margin: 0 0 5px;
+        color: #71394d;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.15rem;
+        font-weight: 500;
+      }
+
+      .music-help,
+      .music-status {
+        margin: 0;
+        color: #80616b;
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .music-label {
+        display: block;
+        margin-top: 12px;
+        color: #71394d;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .music-file {
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+        color: #614550;
+        font-size: 0.82rem;
+      }
+
+      .music-file:focus-visible,
+      .music-player:focus-visible {
+        outline: 3px solid #61263a;
+        outline-offset: 3px;
+      }
+
+      .music-player {
+        display: block;
+        width: 100%;
+        margin-top: 12px;
+      }
+
+      .music-status {
+        min-height: 1.5em;
+        margin-top: 8px;
+      }
+
       .floating-heart {
         position: fixed;
         z-index: 10;
@@ -328,6 +393,14 @@
           </div>
         </div>
         <p class="hint" id="hint">Tap the little seal to open your note</p>
+        <section class="music-panel" id="music-panel" aria-labelledby="music-title" hidden>
+          <h2 id="music-title">Add MOON's old-is-gold soundtrack</h2>
+          <p class="music-help">Choose a song saved on your device, like “Ek Badal Awara.” It stays here and loops only after you press play; nothing is uploaded.</p>
+          <label class="music-label" for="music-file">Choose an audio file</label>
+          <input class="music-file" id="music-file" type="file" accept="audio/*">
+          <audio class="music-player" id="background-music" controls loop preload="none" aria-label="Background music player" hidden></audio>
+          <p class="music-status" id="music-status" role="status" aria-live="polite">Pick a song, then tap play when you are ready.</p>
+        </section>
       </section>
     </main>
     <div id="hearts" aria-hidden="true"></div>
@@ -339,6 +412,10 @@
       const message = document.querySelector("#message");
       const announcement = document.querySelector("#announcement");
       const hint = document.querySelector("#hint");
+      const musicPanel = document.querySelector("#music-panel");
+      const musicFile = document.querySelector("#music-file");
+      const backgroundMusic = document.querySelector("#background-music");
+      const musicStatus = document.querySelector("#music-status");
 
       const firstNote = "MOON, you're my favorite kind of magic. You make my heart feel like it's front row at a BTS concert, and my days brighter than roses and tulips.";
       const sweetLines = [
@@ -357,6 +434,7 @@
       let lineIndex = 0;
       let typingTimer;
       let isOpen = false;
+      let musicObjectUrl = "";
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       function typeMessage(text) {
@@ -401,6 +479,7 @@
         isOpen = true;
         envelope.classList.add("is-open");
         hint.textContent = "A little note, just for you";
+        musicPanel.hidden = false;
         releaseHearts(12);
         window.setTimeout(() => {
           typeMessage(firstNote);
@@ -413,6 +492,28 @@
         typeMessage(sweetLines[lineIndex]);
         lineIndex = (lineIndex + 1) % sweetLines.length;
         releaseHearts(5);
+      });
+
+      musicFile.addEventListener("change", () => {
+        const [file] = musicFile.files;
+        if (!file) return;
+
+        backgroundMusic.pause();
+        if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
+        musicObjectUrl = URL.createObjectURL(file);
+        backgroundMusic.src = musicObjectUrl;
+        backgroundMusic.hidden = false;
+        backgroundMusic.load();
+        musicStatus.textContent = `${file.name} is ready. Tap play to start the music.`;
+      });
+
+      backgroundMusic.addEventListener("error", () => {
+        musicStatus.textContent = "This audio file could not be played here. Try another common audio format.";
+      });
+
+      window.addEventListener("pagehide", () => {
+        backgroundMusic.pause();
+        if (musicObjectUrl) URL.revokeObjectURL(musicObjectUrl);
       });
     </script>
   </body>
